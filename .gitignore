@@ -1,0 +1,26 @@
+# Du lieu tho va file lon
+data/raw/
+*.csv
+!data/samples/*.csv
+
+# Model da train (train lai duoc tu code)
+ml/models/*.joblib
+
+# Thong tin dang nhap MySQL
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dong goi
+build/
+dist/
+*.spec
+
+# He dieu hanh
+.DS_Store
+Thumbs.db

@@ -61,3 +61,17 @@ Rubric tiêu chí 2 (20%) yêu cầu ít nhất 2 lỗi do AI tạo ra, phân t�
 | Nguyên nhân gốc | |
 | Cách sửa và kiểm chứng | |
 | File / commit liên quan | data/parse_salary.py |
+
+## 004 · Thiếu toàn bộ cột học vấn sau khi crawl
+
+| Trường | Nội dung |
+| --- | --- |
+| Ngày | 25/12/2026 |
+| Người ghi | Vy |
+| Công cụ AI | Claude |
+| Việc nhờ AI | Viết hàm đọc thẻ tin (lấy tiêu đề, lương, địa điểm, kinh nghiệm, tag) |
+| AI đưa ra gì | Hàm đọc tag bằng một bộ chọn (selector) đoán theo tên class |
+| Lỗi phát hiện | Crawl xong 8.834 tin nhưng cột `tags` trống ở **100%** tin, tức là mất biến học vấn, biến chính của đề tài. Kiểm tra bằng cách đếm số tin có tag (0/8.834) |
+| Nguyên nhân gốc | Lỗi giải thuật: AI đoán sai cấu trúc HTML. Tag hiện ra nằm trong `.item-tag`, còn tag bị ẩn sau "+6" (trong đó có học vấn) nằm trong thuộc tính `title` của `.remaining-items`, không nằm trong chữ hiển thị |
+| Cách sửa và kiểm chứng | Mở một thẻ tin thật, xem HTML, sửa hàm đọc cả hai chỗ. Thử trên trang 1: 50/50 tin có tag. Crawl lại toàn bộ: 9.399 tin, 9.324 tin (99,2%) có học vấn. Bài học: luôn đếm % ô trống của từng cột ngay sau khi lấy dữ liệu |
+| File / commit liên quan | data/crawl_topcv.js |

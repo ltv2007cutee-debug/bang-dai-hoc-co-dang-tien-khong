@@ -1,10 +1,12 @@
 # ml/
 
-Code học máy: tiền xử lý, train, đánh giá, lưu model.
+Notebook và code train model. Mỗi người một notebook cho thuật toán mình phụ trách:
 
-- `models/`: file .joblib sau khi train (không đẩy lên GitHub, train lại được từ code)
-- Mỗi người một notebook cho thuật toán mình phụ trách:
-  - Vy: Linear regression, năm hoàn vốn
-  - An: Random Forest, giá trị bằng theo ngành
-  - Bách: Logistic regression, việc trên 15 triệu
-  - Như: KNN + K-means
+- Bách: `01_linear_tho.ipynb`, `model_a.py` (Linear Regression, khoảng chênh lương)
+- An: Decision Tree, Random Forest (so với Linear, feature_importances_)
+- Như: `model_b.py` (Logistic: xác suất việc từ 15 triệu; K-means: nhóm việc)
+- Vy: KNN (tin tuyển dụng giống hồ sơ nhất)
+
+Model lưu vào `ml/models/*.joblib` (không đẩy lên Git nếu file lớn).
+
+`luyen_thi_hoc_may*.ipynb`: bài luyện tập ôn thi, không thuộc đồ án.

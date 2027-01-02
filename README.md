@@ -10,10 +10,11 @@ App desktop (PyQt6 + MySQL) dùng tin tuyển dụng thật trên JobsGO (bổ s
 
 | Câu hỏi | Thuật toán | Phụ trách |
 | --- | --- | --- |
-| Việc yêu cầu tiếng Trung, tiếng Anh trả cao hơn bao nhiêu triệu? | Linear Regression | Bách |
-| Model phức tạp hơn có dự đoán tốt hơn không? Yếu tố nào quan trọng nhất? | Decision Tree, Random Forest | An |
-| Hồ sơ này có bao nhiêu % đạt việc từ 15 triệu? Thị trường có mấy nhóm việc cần ngoại ngữ? | Logistic Regression, K-means | Như |
-| Tin tuyển dụng thật nào giống hồ sơ của tôi nhất? | KNN | Vy |
+| Việc yêu cầu tiếng Trung, tiếng Anh trả cao hơn bao nhiêu triệu? (kết quả chính) | Linear Regression | Vy |
+| Thị trường có mấy nhóm việc cần ngoại ngữ? | K-means | Vy |
+| Hồ sơ này có bao nhiêu % đạt việc từ 15 triệu? | Logistic Regression | Như |
+| SVM có dự đoán việc từ 15 triệu tốt hơn Logistic không? | SVM | An |
+| Tin tuyển dụng thật nào giống hồ sơ của tôi nhất? | KNN | Bách |
 
 Lưu ý khi kết luận: chỉ nói "việc yêu cầu tiếng Trung trả cao hơn", không nói "học tiếng Trung thì tăng lương" (tương quan, không phải nhân quả).
 
@@ -58,10 +59,10 @@ Tạo CSDL: chạy `db/schema.sql` trong MySQL Workbench. Chạy app: `python ap
 
 | Người | Thuật toán | Phần khung code giữ |
 | --- | --- | --- |
-| Vy | KNN | App PyQt6, repo GitHub |
-| An | Decision Tree, Random Forest | Crawler JobsGO, db/ (schema, nạp dữ liệu) |
-| Bách | Linear Regression | ml/model_a.py, tách lương |
-| Như | Logistic Regression, K-means | ml/model_b.py, tổng hợp AI_LOG |
+| Vy | Linear Regression, K-means | ml/model_a.py, repo GitHub, nhóm trưởng |
+| An | SVM | Crawler JobsGO, db/ (schema, nạp dữ liệu) |
+| Bách | KNN | App PyQt6, parse_salary() |
+| Như | Logistic Regression | ml/model_b.py, cột ngoại ngữ/ngành/vùng, tổng hợp AI_LOG |
 
 Chi tiết công việc và hạn: sheet "ML_Học máy" của nhóm.
 

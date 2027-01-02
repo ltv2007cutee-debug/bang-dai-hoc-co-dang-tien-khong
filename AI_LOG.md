@@ -135,3 +135,18 @@ Rubric tiêu chí 2 (20%) yêu cầu ít nhất 2 lỗi do AI tạo ra, phân t�
 | Nguyên nhân gốc | |
 | Cách sửa và kiểm chứng | |
 | File / commit liên quan | ml/04_knn_tin_giong.ipynb |
+
+
+## 010 · Notebook Linear và K-means bản nháp
+
+| Trường | Nội dung |
+| --- | --- |
+| Ngày | 02/01/2027 |
+| Người ghi | Vy |
+| Công cụ AI | Claude |
+| Việc nhờ AI | Viết bản nháp notebook Linear (2 mức hệ số) và K-means (chọn k bằng elbow, silhouette) |
+| AI đưa ra gì | ml/01_linear_tho.ipynb, ml/03_kmeans_nhom_viec.ipynb |
+| Lỗi phát hiện | (Vy điền sau khi tự chạy lại trên dữ liệu sạch) |
+| Nguyên nhân gốc | |
+| Cách sửa và kiểm chứng | |
+| File / commit liên quan | ml/01_linear_tho.ipynb, ml/03_kmeans_nhom_viec.ipynb |

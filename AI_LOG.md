@@ -106,3 +106,32 @@ Rubric tiêu chí 2 (20%) yêu cầu ít nhất 2 lỗi do AI tạo ra, phân t�
 | Nguyên nhân gốc | Lỗi giải thuật: chỉ dò có hay không có từ khóa, bỏ qua mức độ yêu cầu |
 | Cách sửa và kiểm chứng | Thêm cột bat_buoc / uu_tien, dò từ "ưu tiên", "là lợi thế", "biết thêm" gần từ khóa ngoại ngữ; kiểm tay trong 200 dòng của việc số 10 |
 | File / commit liên quan | code tạo cột ngoai_ngu trong data/ (Như) |
+
+
+## 008 · Cột lương bị lấy nhầm tiêu đề tin (crawl danh sách JobsGO)
+
+| Trường | Nội dung |
+| --- | --- |
+| Ngày | 02/01/2027 |
+| Người ghi | Vy |
+| Công cụ AI | Claude |
+| Việc nhờ AI | Viết script chạy trên Chrome để lấy trang danh sách JobsGO (6.080 tin), rồi xuất jobsgo_list.csv |
+| AI đưa ra gì | Hàm đọc thẻ tin, lấy cột salary_text bằng cách tìm đoạn chữ có số + "triệu" |
+| Lỗi phát hiện | Khoảng 1.220/6.080 dòng (20%) có salary_text là cả tiêu đề tin, ví dụ "Kỹ Sư Giải Pháp - Thu Nhập 12 - 20 Triệu". Phát hiện khi đếm các dạng lương trong file CSV |
+| Nguyên nhân gốc | Lỗi giải thuật: tiêu đề tin có chứa chữ "triệu" nên khớp mẫu tìm lương trước cả ô lương thật |
+| Cách sửa và kiểm chứng | Trong notebook KNN chỉ giữ các dòng đúng dạng "a - b triệu VNĐ", "Từ a triệu VNĐ", "Đến b triệu VNĐ"; bản sạch sẽ lấy lương từ sal_min/sal_max ở trang chi tiết (JSON-LD) |
+| File / commit liên quan | ml/04_knn_tin_giong.ipynb, Drive/data/jobsgo_list.csv |
+
+## 009 · Notebook KNN bản nháp
+
+| Trường | Nội dung |
+| --- | --- |
+| Ngày | 02/01/2027 |
+| Người ghi | Vy |
+| Công cụ AI | Claude |
+| Việc nhờ AI | Viết bản nháp notebook KNN tìm tin giống hồ sơ và chọn K |
+| AI đưa ra gì | ml/04_knn_tin_giong.ipynb |
+| Lỗi phát hiện | (Vy điền sau khi tự chạy lại và kiểm tra trên dữ liệu sạch) |
+| Nguyên nhân gốc | |
+| Cách sửa và kiểm chứng | |
+| File / commit liên quan | ml/04_knn_tin_giong.ipynb |
